@@ -1,6 +1,12 @@
 # src/sharpapi/__init__.py
 
+from ._version import __version__
 from .sharp_api_service import SharpApiService
+from .exceptions import (
+    SharpApiError,
+    BankStatementResultExpiredError,
+    TranslatedFileDownloadError
+)
 from .dto import (
     JobDescriptionParameters,
     SharpApiJob,
@@ -14,7 +20,11 @@ from .enums import (
 )
 
 __all__ = [
+    "__version__",
     "SharpApiService",
+    "SharpApiError",
+    "BankStatementResultExpiredError",
+    "TranslatedFileDownloadError",
     "JobDescriptionParameters",
     "SharpApiJob",
     "SharpApiSubscriptionInfo",

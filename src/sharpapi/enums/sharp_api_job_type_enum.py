@@ -79,4 +79,31 @@ class SharpApiJobTypeEnum:
         'value': 'seo_generate_tags',
         'url': '/seo/generate_tags',
     }
-
+    ECOMMERCE_PRODUCT_DESCRIPTION = {
+        'value': 'ecommerce_product_description',
+        'url': '/ecommerce/product_description',
+    }
+    HR_RESUME_JOB_MATCH_SCORE = {
+        'value': 'hr_resume_job_match_score',
+        'url': '/hr/resume_job_match_score',
+    }
+    CONTENT_DETECT_ADDRESS = {
+        'value': 'content_detect_address',
+        'url': '/content/detect_address',
+    }
+    CONTENT_DETECT_AI = {
+        'value': 'content_detect_ai',
+        'url': '/content/detect_ai',
+    }
+    CONTENT_TRANSLATE_DOCUMENT = {
+        'value': 'content_translate_document',
+        'url': '/content/translate_document',
+    }
+    INVOICE_PARSE = {
+        'value': 'invoice_parse',
+        'url': '/finance/parse_invoice',
+    }
+    FINANCE_PARSE_BANK_STATEMENT = {
+        'value': 'finance_parse_bank_statement',
+        'url': '/finance/parse_bank_statement',
+    }

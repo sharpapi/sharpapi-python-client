@@ -24,7 +24,8 @@ class TestSharpApiService(unittest.TestCase):
         mock_post.assert_called_with(
             f'{self.service.api_base_url}{SharpApiJobTypeEnum.ECOMMERCE_PRODUCT_CATEGORIES["url"]}',
             headers=self.service.get_headers(),
-            json={'content': product_name}
+            json={'content': product_name},
+            timeout=30
         )
     
     @patch('sharpapi.sharp_api_service.requests.get')
@@ -63,7 +64,8 @@ class TestSharpApiService(unittest.TestCase):
         mock_post.assert_called_with(
             f'{self.service.api_base_url}{SharpApiJobTypeEnum.HR_JOB_DESCRIPTION["url"]}',
             headers=self.service.get_headers(),
-            json=params.to_dict()
+            json=params.to_dict(),
+            timeout=30
         )
     
     @patch('sharpapi.sharp_api_service.requests.get')
@@ -74,7 +76,7 @@ class TestSharpApiService(unittest.TestCase):
         
         response = self.service.ping()
         self.assertEqual(response, mock_response)
-        mock_get.assert_called_with(f'{self.service.api_base_url}/ping', headers=self.service.get_headers(), params=None)
+        mock_get.assert_called_with(f'{self.service.api_base_url}/ping', headers=self.service.get_headers(), params=None, timeout=30)
     
     @patch('sharpapi.sharp_api_service.requests.get')
     def test_quota(self, mock_get):
@@ -95,7 +97,7 @@ class TestSharpApiService(unittest.TestCase):
         quota_info = self.service.quota()
         self.assertIsNotNone(quota_info)
         self.assertEqual(quota_info.subscription_words_used, 5000)
-        mock_get.assert_called_with(f'{self.service.api_base_url}/quota', headers=self.service.get_headers(), params=None)
+        mock_get.assert_called_with(f'{self.service.api_base_url}/quota', headers=self.service.get_headers(), params=None, timeout=30)
     
     # Add more tests for other methods as needed
 
